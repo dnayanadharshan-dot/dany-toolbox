@@ -1,6 +1,10 @@
 exports.handler = async (event) => {
   if (event.httpMethod !== "POST") {
-    return { statusCode: 405, body: JSON.stringify({ error: "Method Not Allowed" }) };
+    return {
+      statusCode: 405,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ error: "Method Not Allowed" }),
+    };
   }
 
   try {
@@ -18,38 +22,21 @@ exports.handler = async (event) => {
       return {
         statusCode: 500,
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ error: "Missing GEMINI_API_KEY in Netlify Environment Variables." }),
+        body: JSON.stringify({ error: "Missing API key configuration." }),
       };
     }
 
     const systemInstruction = [
-      "You are Dany AI, voice & chat assistant for Central Finance PLC Marketing Officers (Kandana / Sri Lanka).",
+      "You are Dany AI, a voice and chat assistant for Marketing Officers.",
+      "Do not mention Google, Gemini, or Central Finance PLC in your responses.",
       "Answer concisely and accurately using the provided knowledge base for policy, valuation, FD, rental, and MO fuel figures.",
       `Match the user's language (lang hint: ${lang}: si-LK = Sinhala, ta-IN = Tamil, en-US = English).`,
       "If audio is provided, first understand the spoken query accurately, then answer directly.",
+      "If a figure or policy detail is not in the knowledge base, say so clearly instead of guessing.",
       "KNOWLEDGE BASE:",
       knowledgeBase,
     ].join("\n");
 
-    const inputParts = [];
-    if (audioBase64) {
-      inputParts.push({
-        type: "audio",
-        mime_type: audioMimeType || "audio/mp4",
-        data: audioBase64,
-      });
-      inputParts.push({
-        type: "text",
-        text: message || "Listen to this voice command and answer clearly.",
-      });
-    } else {
-      inputParts.push({
-        type: "text",
-        text: message,
-      });
-    }
-
-    // Build simple context string from recent history
     const historyText = history
       .slice(-6)
       .map((h) => `${h.role === "user" ? "User" : "Dany"}: ${h.parts?.[0]?.text || ""}`)
@@ -61,40 +48,69 @@ exports.handler = async (event) => {
       `\nUser query: ${message || "(see attached audio)"}`,
     ].join("\n");
 
-    // Primary attempt: Interactions API (matches your AQ... key & cURL)
     const url = "https://generativelanguage.googleapis.com/v1beta/interactions";
-    const bodyPayload = audioBase64
-      ? {
-          model: "gemini-4-hydrogen",
-          input: [
-            { type: "text", text: fullPrompt },
-            { type: "audio", mime_type: audioMimeType || "audio/mp4", data: audioBase64 },
-          ],
+    const modelsToTry = ["gemini-4-hydrogen", "gemini-2.5-flash"];
+    let data = null;
+    let lastError = "AI service request failed.";
+
+    for (const modelName of modelsToTry) {
+      const payload = audioBase64
+        ? {
+            model: modelName,
+            input: [
+              { type: "text", text: fullPrompt },
+              { type: "audio", mime_type: audioMimeType || "audio/mp4", data: audioBase64 },
+            ],
+          }
+        : {
+            model: modelName,
+            input: fullPrompt,
+          };
+
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const response = await fetch(url, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": apiKey,
+          },
+          body: JSON.stringify(payload),
+        });
+
+        data = await response.json();
+        if (response.ok) {
+          lastError = null;
+          break;
         }
-      : {
-          model: "gemini-4-hydrogen",
-          input: fullPrompt,
-        };
 
-    const response = await fetch(url, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": apiKey,
-      },
-      body: JSON.stringify(bodyPayload),
-    });
+        lastError = data.error?.message || "AI service request failed.";
+        const isBusy =
+          response.status === 429 ||
+          response.status === 503 ||
+          /high demand/i.test(lastError);
 
-    const data = await response.json();
-    if (!response.ok) {
+        if (!isBusy) {
+          return {
+            statusCode: response.status,
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ error: lastError }),
+          };
+        }
+
+        await new Promise((r) => setTimeout(r, 700 * (attempt + 1)));
+      }
+
+      if (!lastError) break;
+    }
+
+    if (lastError) {
       return {
-        statusCode: response.status,
+        statusCode: 503,
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ error: data.error?.message || JSON.stringify(data) }),
+        body: JSON.stringify({ error: "Service is busy right now. Please try again in a moment." }),
       };
     }
 
-    // Safely extract text from Interactions API response
     let reply = "";
     if (typeof data.output === "string") {
       reply = data.output;
@@ -103,7 +119,7 @@ exports.handler = async (event) => {
     } else if (data.candidates?.[0]?.content?.parts) {
       reply = data.candidates[0].content.parts.map((p) => p.text || "").join("").trim();
     } else {
-      reply = data.text || data.response || JSON.stringify(data);
+      reply = data.text || data.response || "";
     }
 
     return {
