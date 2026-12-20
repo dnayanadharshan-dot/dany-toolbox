@@ -66,9 +66,14 @@
           </p>
         </div>
       </div>
-      <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-cf-lime/25 text-white border border-cf-lime/50 shrink-0">
-        2026 Active
-      </span>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="openDanyBtn" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-cf-amber text-slate-950 hover:bg-amber-400 transition cursor-pointer">
+          Dany AI
+        </button>
+        <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-cf-lime/25 text-white border border-cf-lime/50">
+          2026 Active
+        </span>
+      </div>
     </div>
     <div class="h-1 w-full bg-gradient-to-r from-cf-lime via-cf-amber to-cf-orange"></div>
 
@@ -102,9 +107,7 @@
   <!-- Main Workspace -->
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-5 space-y-6">
 
-    <!-- ================================================================ -->
-    <!-- MODULE 1: THREE-WHEELER LEASE ELIGIBILITY CALCULATOR             -->
-    <!-- ================================================================ -->
+    <!-- MODULE 1: THREE-WHEELER LEASE ELIGIBILITY CALCULATOR -->
     <section id="module-tw" class="module-panel active max-w-md mx-auto space-y-4">
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-4">
         <div>
@@ -171,9 +174,7 @@
       </div>
     </section>
 
-    <!-- ================================================================ -->
-    <!-- MODULE 2: MARKETING STAFF FUEL ALLOWANCE CALCULATOR              -->
-    <!-- ================================================================ -->
+    <!-- MODULE 2: MARKETING STAFF FUEL ALLOWANCE CALCULATOR -->
     <section id="module-fuel" class="module-panel max-w-md mx-auto space-y-4">
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-4">
         <h2 class="font-display text-sm font-bold text-cf-forest">Cycle Inputs &amp; Parameters</h2>
@@ -214,9 +215,7 @@
       </div>
     </section>
 
-    <!-- ================================================================ -->
-    <!-- MODULE 3: CREDIT GUIDELINES EXPLORER (EN / SI / TA)              -->
-    <!-- ================================================================ -->
+    <!-- MODULE 3: CREDIT GUIDELINES EXPLORER (EN / SI / TA) -->
     <section id="module-products" class="module-panel space-y-5">
       <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
@@ -271,9 +270,7 @@
       </div>
     </section>
 
-    <!-- ================================================================ -->
-    <!-- MODULE 4: RENTAL CALCULATION                                     -->
-    <!-- ================================================================ -->
+    <!-- MODULE 4: RENTAL CALCULATION -->
     <section id="module-rental" class="module-panel max-w-3xl mx-auto space-y-4">
       <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
         <h2 class="font-display text-base font-bold text-cf-forest">Facility &amp; Charge Parameters</h2>
@@ -300,7 +297,6 @@
           </div>
         </div>
 
-        <!-- Charges -->
         <div class="border-t border-slate-200 pt-4 space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
@@ -342,7 +338,6 @@
           </div>
         </div>
 
-        <!-- Bulk Rentals -->
         <div class="border-t border-slate-200 pt-4 space-y-2">
           <div class="text-xs font-bold text-slate-700">Bulk Rentals</div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -361,7 +356,6 @@
         </div>
       </div>
 
-      <!-- Rental Results -->
       <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-md space-y-4">
         <div class="bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
@@ -398,20 +392,60 @@
       </div>
     </section>
 
-    <!-- ================================================================ -->
-    <!-- MODULE 5: FD CALCULATOR (PLACEHOLDER)                            -->
-    <!-- ================================================================ -->
+    <!-- MODULE 5: FD CALCULATOR (PLACEHOLDER) -->
     <section id="module-fd" class="module-panel max-w-md mx-auto">
       <div class="bg-white rounded-2xl border border-slate-200 p-6 text-center space-y-3 shadow-sm">
         <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 mx-auto flex items-center justify-center font-extrabold text-lg">FD</div>
         <h2 class="font-display text-base font-extrabold text-slate-900">FD Calculator Ready</h2>
         <p class="text-xs text-slate-600 leading-relaxed">
-          ඔබ FD Calculator සඳහා පේස්ට් කළ කේතයද Rental Calculation කේතයම විය. FD අනුපාත (rates) හෝ නියම FD කේතය ලබා දුන් විගස එය මෙම Tab එකට එක් කරමි.
+          FD rates ලැබුණු විගස මෙම Tab එකට එක් කරමි.
         </p>
       </div>
     </section>
 
   </main>
+
+  <!-- Dany AI Offline Modal (No Request failed error) -->
+  <div id="danyModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl overflow-hidden shadow-2xl border border-slate-200">
+      <div class="bg-cf-forest text-white px-4 py-3 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 font-bold text-sm">
+          <span class="w-2.5 h-2.5 rounded-full bg-cf-lime"></span>
+          <span>Dany AI</span>
+        </div>
+        <div class="flex items-center gap-1.5 text-xs">
+          <button type="button" data-dany-lang="si" class="dany-lang px-2 py-0.5 rounded bg-white/20 font-bold cursor-pointer">සිංහල</button>
+          <button type="button" data-dany-lang="ta" class="dany-lang px-2 py-0.5 rounded bg-white/10 font-bold cursor-pointer">தமிழ்</button>
+          <button type="button" data-dany-lang="en" class="dany-lang px-2 py-0.5 rounded bg-white/10 font-bold cursor-pointer">EN</button>
+          <button type="button" id="closeDanyBtn" class="ml-1 px-2 py-0.5 font-bold cursor-pointer">✕</button>
+        </div>
+      </div>
+
+      <div class="p-4 space-y-3">
+        <p class="text-xs text-slate-500">ABW, 2026, Professionals, හෝ Fuel කියලා type කරන්න (නැත්නම් Mic ඔබන්න).</p>
+
+        <div class="flex gap-2">
+          <input id="danyInput" type="text" placeholder="Ask Dany: ABW, Professionals, MO fuel"
+            class="flex-1 rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-semibold focus:outline-none focus:border-cf-forest" />
+          <button type="button" id="danyAskBtn" class="px-4 py-2.5 rounded-xl bg-cf-forest text-white text-xs font-bold cursor-pointer">Ask</button>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="font-bold text-cf-forest">INSTANT REPLY</span>
+            <button type="button" id="danySpeakBtn" class="font-bold text-slate-600 underline cursor-pointer">Replay Voice</button>
+          </div>
+          <div id="danyReply" class="text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed">
+            වාහන අංකයක් (උදා: ABW), නිෂ්පාදන නමක් හෝ Fuel ලෙස අසන්න.
+          </div>
+        </div>
+
+        <button type="button" id="danyMicBtn" class="w-full py-3 rounded-xl bg-cf-forest hover:bg-cf-dark text-white text-xs font-bold cursor-pointer">
+          Tap to speak
+        </button>
+      </div>
+    </div>
+  </div>
 
   <footer class="max-w-5xl w-full mx-auto px-4 pb-6 pt-2 text-center text-[11px] text-slate-500">
     MO Toolbox &copy; 2026 &bull; Support: <a href="tel:0762525491" class="font-bold text-cf-forest">076 2525491</a>
@@ -419,5 +453,96 @@
 
   <textarea id="clipboardHelper" class="sr-only" aria-hidden="true"></textarea>
   <script src="app.js"></script>
+  <script>
+    (function () {
+      let danyLang = 'si';
+      let lastReply = '';
+      const modal = document.getElementById('danyModal');
+      const input = document.getElementById('danyInput');
+      const replyEl = document.getElementById('danyReply');
+
+      document.getElementById('openDanyBtn').addEventListener('click', () => modal.classList.remove('hidden'));
+      document.getElementById('closeDanyBtn').addEventListener('click', () => modal.classList.add('hidden'));
+
+      document.querySelectorAll('.dany-lang').forEach(btn => {
+        btn.addEventListener('click', () => {
+          danyLang = btn.dataset.danyLang;
+          document.querySelectorAll('.dany-lang').forEach(b => {
+            b.className = b === btn
+              ? 'dany-lang px-2 py-0.5 rounded bg-white text-cf-forest font-bold cursor-pointer'
+              : 'dany-lang px-2 py-0.5 rounded bg-white/10 font-bold cursor-pointer';
+          });
+        });
+      });
+
+      function buildLocalReply(raw) {
+        const q = String(raw || '').toUpperCase().trim();
+        if (!q) {
+          return danyLang === 'si' ? 'වාහන අංකයක් හෝ නිෂ්පාදන නමක් ඇතුළත් කරන්න.' : 'Enter a vehicle code or product name.';
+        }
+        if (q.includes('FUEL') || q.includes('ඉන්ධන')) {
+          return danyLang === 'si'
+            ? 'Fuel Allowance tab එකට ගොස් Designation, Achieved LKR, Collection % සහ Fuel Price ඇතුළත් කරන්න.'
+            : 'Open Fuel Allowance tab and enter Designation, Achieved LKR, Collection %, and Fuel Price.';
+        }
+        if (q.includes('PROF')) {
+          return danyLang === 'si'
+            ? 'Professionals: උපරිම 60% Exposure, කාලය අවුරුදු 1–5, ඇපකරුවන් අවම 1.'
+            : 'Professionals: Max 60% exposure, 1–5 yrs tenure, min 1 guarantor.';
+        }
+        if (q.includes('2026')) {
+          return danyLang === 'si'
+            ? '2026 ලියාපදිංචි Three-Wheeler සඳහා සාමාන්‍යයෙන් 40% LTV අදාළ වේ.'
+            : '2026 registered three-wheelers typically use 40% LTV.';
+        }
+        if (q.includes('ABW')) {
+          return danyLang === 'si'
+            ? 'ABW series සඳහා 3-Wheeler Lease tab එකේ Bajaj හෝ Piaggio තෝරා 60% LTV බලන්න.'
+            : 'For ABW series, check Bajaj or Piaggio in 3-Wheeler Lease (60% LTV).';
+        }
+        return danyLang === 'si'
+          ? 'මෙම offline mode එකේදී ABW, 2026, Professionals හෝ Fuel ලෙස සොයන්න.'
+          : 'In offline mode, try ABW, 2026, Professionals, or Fuel.';
+      }
+
+      function speak(text) {
+        if (!('speechSynthesis' in window) || !text) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = danyLang === 'si' ? 'si-LK' : danyLang === 'ta' ? 'ta-LK' : 'en-US';
+        window.speechSynthesis.speak(u);
+      }
+
+      function runAsk() {
+        const ans = buildLocalReply(input.value);
+        lastReply = ans;
+        replyEl.textContent = ans;
+        speak(ans);
+      }
+
+      document.getElementById('danyAskBtn').addEventListener('click', runAsk);
+      input.addEventListener('keydown', e => { if (e.key === 'Enter') runAsk(); });
+      document.getElementById('danySpeakBtn').addEventListener('click', () => speak(lastReply || replyEl.textContent));
+
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      document.getElementById('danyMicBtn').addEventListener('click', () => {
+        if (!SpeechRec) {
+          replyEl.textContent = 'මෙම browser එකේ voice input නැහැ — පහළින් type කරන්න.';
+          return;
+        }
+        const rec = new SpeechRec();
+        rec.lang = danyLang === 'si' ? 'si-LK' : danyLang === 'ta' ? 'ta-LK' : 'en-US';
+        rec.onresult = e => {
+          const text = e.results[0][0].transcript;
+          input.value = text;
+          runAsk();
+        };
+        rec.onerror = () => {
+          replyEl.textContent = 'Mic permission හෝ network නැහැ — type කරලා Ask ඔබන්න.';
+        };
+        rec.start();
+      });
+    })();
+  </script>
 </body>
 </html>
