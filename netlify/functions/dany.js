@@ -26,42 +26,63 @@ exports.handler = async (event) => {
       "You are Dany AI, voice & chat assistant for Central Finance PLC Marketing Officers (Kandana / Sri Lanka).",
       "Answer concisely and accurately using the provided knowledge base for policy, valuation, FD, rental, and MO fuel figures.",
       `Match the user's language (lang hint: ${lang}: si-LK = Sinhala, ta-IN = Tamil, en-US = English).`,
-      "If audio is provided, first transcribe/understand the spoken query accurately, then answer directly.",
+      "If audio is provided, first understand the spoken query accurately, then answer directly.",
       "KNOWLEDGE BASE:",
       knowledgeBase,
     ].join("\n");
 
-    const userParts = [];
+    const inputParts = [];
     if (audioBase64) {
-      userParts.push({
-        inlineData: {
-          mimeType: audioMimeType || "audio/mp4",
-          data: audioBase64,
-        },
+      inputParts.push({
+        type: "audio",
+        mime_type: audioMimeType || "audio/mp4",
+        data: audioBase64,
       });
-      userParts.push({
+      inputParts.push({
+        type: "text",
         text: message || "Listen to this voice command and answer clearly.",
       });
     } else {
-      userParts.push({ text: message });
+      inputParts.push({
+        type: "text",
+        text: message,
+      });
     }
 
-    const contents = [
-      ...history,
-      { role: "user", parts: userParts },
-    ];
+    // Build simple context string from recent history
+    const historyText = history
+      .slice(-6)
+      .map((h) => `${h.role === "user" ? "User" : "Dany"}: ${h.parts?.[0]?.text || ""}`)
+      .join("\n");
 
-    const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
+    const fullPrompt = [
+      systemInstruction,
+      historyText ? `\nRecent conversation:\n${historyText}` : "",
+      `\nUser query: ${message || "(see attached audio)"}`,
+    ].join("\n");
+
+    // Primary attempt: Interactions API (matches your AQ... key & cURL)
+    const url = "https://generativelanguage.googleapis.com/v1beta/interactions";
+    const bodyPayload = audioBase64
+      ? {
+          model: "gemini-4-hydrogen",
+          input: [
+            { type: "text", text: fullPrompt },
+            { type: "audio", mime_type: audioMimeType || "audio/mp4", data: audioBase64 },
+          ],
+        }
+      : {
+          model: "gemini-4-hydrogen",
+          input: fullPrompt,
+        };
+
     const response = await fetch(url, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         "x-goog-api-key": apiKey,
       },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: systemInstruction }] },
-        contents,
-      }),
+      body: JSON.stringify(bodyPayload),
     });
 
     const data = await response.json();
@@ -69,18 +90,26 @@ exports.handler = async (event) => {
       return {
         statusCode: response.status,
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ error: data.error?.message || "Gemini API request failed." }),
+        body: JSON.stringify({ error: data.error?.message || JSON.stringify(data) }),
       };
     }
 
-    const reply =
-      data.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("").trim() ||
-      "No response generated.";
+    // Safely extract text from Interactions API response
+    let reply = "";
+    if (typeof data.output === "string") {
+      reply = data.output;
+    } else if (Array.isArray(data.outputs)) {
+      reply = data.outputs.map((o) => o.text || o.content || "").join("").trim();
+    } else if (data.candidates?.[0]?.content?.parts) {
+      reply = data.candidates[0].content.parts.map((p) => p.text || "").join("").trim();
+    } else {
+      reply = data.text || data.response || JSON.stringify(data);
+    }
 
     return {
       statusCode: 200,
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ reply }),
+      body: JSON.stringify({ reply: reply || "No response generated." }),
     };
   } catch (err) {
     return {
