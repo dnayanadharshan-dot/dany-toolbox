@@ -49,6 +49,7 @@
 
   <!-- Main Content -->
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
+    <!-- Quick Assistant Banner -->
     <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
@@ -67,18 +68,115 @@
       </div>
     </section>
 
-    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-        <h3 class="font-semibold text-slate-900 text-sm">Installment &amp; Lease</h3>
-        <p class="text-xs text-slate-500 mt-1">Monthly rentals, rentals with bulk payments, and stamp duty notes.</p>
+    <!-- Calculators Grid -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <!-- Three-Wheeler / Vehicle Max Lease -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+        <h3 class="font-bold text-slate-900 text-sm">Three-Wheeler / Vehicle Valuation Lookup</h3>
+        <div class="flex gap-2">
+          <input
+            id="twSearchInput"
+            type="text"
+            placeholder="Model or Year (e.g., Bajaj RE 2018)"
+            class="flex-1 border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
+          />
+          <button
+            id="twSearchBtn"
+            type="button"
+            class="bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold px-4 py-2 rounded-xl cursor-pointer"
+          >
+            Check
+          </button>
+        </div>
+        <p id="twResult" class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl p-3">
+          Enter model/year to check max lease reference from your table.
+        </p>
       </div>
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-        <h3 class="font-semibold text-slate-900 text-sm">Valuation &amp; Queue</h3>
-        <p class="text-xs text-slate-500 mt-1">Vehicle registration checks, round-robin valuer assignment, and turnaround.</p>
+
+      <!-- MO Fuel Allowance Calculator -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+        <h3 class="font-bold text-slate-900 text-sm">MO Fuel Allowance Calculator</h3>
+        <div class="grid grid-cols-2 gap-2">
+          <input
+            id="fuelKmInput"
+            type="number"
+            min="0"
+            placeholder="Distance (km)"
+            class="border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
+          />
+          <input
+            id="fuelRateInput"
+            type="number"
+            min="0"
+            step="0.01"
+            placeholder="Rate per km (LKR)"
+            class="border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
+          />
+        </div>
+        <button
+          id="fuelCalcBtn"
+          type="button"
+          class="w-full bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold px-4 py-2 rounded-xl cursor-pointer"
+        >
+          Calculate Fuel Allowance
+        </button>
+        <p id="fuelResult" class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl p-3">
+          Enter km and rate per km to compute allowance.
+        </p>
       </div>
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-        <h3 class="font-semibold text-slate-900 text-sm">MO Fuel &amp; FD</h3>
-        <p class="text-xs text-slate-500 mt-1">Field allowance entitlement and fixed deposit rate references.</p>
+
+      <!-- FD Interest Calculator -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+        <h3 class="font-bold text-slate-900 text-sm">FD Interest Calculator</h3>
+        <div class="grid grid-cols-3 gap-2">
+          <input
+            id="fdAmountInput"
+            type="number"
+            min="0"
+            placeholder="Amount (LKR)"
+            class="border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
+          />
+          <input
+            id="fdRateInput"
+            type="number"
+            min="0"
+            step="0.01"
+            placeholder="Annual Rate (%)"
+            class="border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
+          />
+          <input
+            id="fdMonthsInput"
+            type="number"
+            min="1"
+            placeholder="Months"
+            class="border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
+          />
+        </div>
+        <button
+          id="fdCalcBtn"
+          type="button"
+          class="w-full bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold px-4 py-2 rounded-xl cursor-pointer"
+        >
+          Calculate FD Maturity
+        </button>
+        <p id="fdResult" class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl p-3">
+          Enter amount, annual rate (%), and tenor in months.
+        </p>
+      </div>
+
+      <!-- Product Guidelines Reference -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2">
+        <h3 class="font-bold text-slate-900 text-sm">Product Guidelines Summary</h3>
+        <p class="text-xs text-slate-600">
+          Add your exact product rules, professionals limits, and ABW policies inside <code class="bg-slate-100 px-1 rounded">DANY_KNOWLEDGE_BASE</code> in the script below so Dany AI answers directly from your figures.
+        </p>
+        <button
+          type="button"
+          onclick="openDanyModal()"
+          class="text-xs font-semibold text-emerald-700 hover:text-emerald-900 cursor-pointer"
+        >
+          Ask Dany AI about Guidelines &rarr;
+        </button>
       </div>
     </section>
   </main>
@@ -140,7 +238,7 @@
           <input
             id="danyTextInput"
             type="text"
-            placeholder="Ask Dany: ABW, Professionals, MO fuel"
+            placeholder="Ask Dany: ABW, Professionals, MO fuel, FD"
             class="flex-1 border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
           />
           <button
@@ -191,13 +289,77 @@
   </div>
 
   <script>
+    // Replace these sample rows with your exact Three-Wheeler / Product Guidelines data
+    const THREE_WHEELER_TABLE = [
+      // Example: { model: "Bajaj RE", year: "2018", maxLease: 850000 }
+    ];
+
     const DANY_KNOWLEDGE_BASE = [
-      "Assist field officers with leasing, valuation queues, fixed deposits, and MO fuel allowance rules.",
+      "Assist field officers with leasing, valuation queues, fixed deposits, product guidelines, and MO fuel allowance rules.",
       "Always respond clearly and concisely in the user's selected language.",
       "Do not mention provider names or institution names in responses.",
       "If a figure or policy detail is not in the provided knowledge base, say so instead of guessing."
     ].join("\n");
 
+    // Three-Wheeler Lookup
+    const twSearchBtn = document.getElementById("twSearchBtn");
+    const twSearchInput = document.getElementById("twSearchInput");
+    const twResult = document.getElementById("twResult");
+    if (twSearchBtn) {
+      twSearchBtn.addEventListener("click", () => {
+        const q = (twSearchInput?.value || "").trim().toLowerCase();
+        if (!q) {
+          twResult.textContent = "Please enter a model or year.";
+          return;
+        }
+        if (!THREE_WHEELER_TABLE.length) {
+          twResult.textContent = "No valuation rows loaded yet. Paste your exact Three-Wheeler table into THREE_WHEELER_TABLE.";
+          return;
+        }
+        const match = THREE_WHEELER_TABLE.find(
+          (row) => `${row.model} ${row.year}`.toLowerCase().includes(q)
+        );
+        twResult.textContent = match
+          ? `${match.model} (${match.year}) — Max Lease: LKR ${Number(match.maxLease).toLocaleString()}`
+          : "No matching record found in THREE_WHEELER_TABLE.";
+      });
+    }
+
+    // MO Fuel Allowance Calculator
+    const fuelCalcBtn = document.getElementById("fuelCalcBtn");
+    if (fuelCalcBtn) {
+      fuelCalcBtn.addEventListener("click", () => {
+        const km = parseFloat(document.getElementById("fuelKmInput")?.value || "0");
+        const rate = parseFloat(document.getElementById("fuelRateInput")?.value || "0");
+        const out = document.getElementById("fuelResult");
+        if (km <= 0 || rate <= 0) {
+          out.textContent = "Enter valid distance (km) and rate per km (LKR).";
+          return;
+        }
+        const total = km * rate;
+        out.textContent = `Fuel Allowance: LKR ${total.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} (${km} km × LKR ${rate})`;
+      });
+    }
+
+    // FD Maturity Calculator (simple interest)
+    const fdCalcBtn = document.getElementById("fdCalcBtn");
+    if (fdCalcBtn) {
+      fdCalcBtn.addEventListener("click", () => {
+        const principal = parseFloat(document.getElementById("fdAmountInput")?.value || "0");
+        const annualRate = parseFloat(document.getElementById("fdRateInput")?.value || "0");
+        const months = parseFloat(document.getElementById("fdMonthsInput")?.value || "0");
+        const out = document.getElementById("fdResult");
+        if (principal <= 0 || annualRate <= 0 || months <= 0) {
+          out.textContent = "Enter valid amount, annual rate (%), and tenor in months.";
+          return;
+        }
+        const interest = principal * (annualRate / 100) * (months / 12);
+        const maturity = principal + interest;
+        out.textContent = `Interest: LKR ${interest.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} | Maturity: LKR ${maturity.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      });
+    }
+
+    // Dany AI Modal & Voice State
     const danyState = {
       lang: "si-LK",
       history: [],
@@ -242,9 +404,7 @@
     [openBtn, openMainBtn, openFloatBtn].forEach((btn) => {
       if (btn) btn.addEventListener("click", openDanyModal);
     });
-
     if (closeBtn) closeBtn.addEventListener("click", closeDanyModal);
-
     if (modalEl) {
       modalEl.addEventListener("click", (e) => {
         if (e.target === modalEl) closeDanyModal();
@@ -286,7 +446,6 @@
     function speakReply(text) {
       if (!("speechSynthesis" in window) || !text) return;
       stopSpeaking();
-
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = danyState.lang;
       utterance.rate = 1.0;
