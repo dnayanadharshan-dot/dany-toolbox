@@ -1,290 +1,151 @@
-const DANY_KNOWLEDGE_BASE = [
-  "Assist field officers with leasing, valuation queues, fixed deposits, and MO fuel allowance rules.",
-  "Always respond clearly and concisely in the user's selected language.",
-  "Do not mention Google, Gemini, or Central Finance PLC in responses.",
-  "If a figure or policy detail is not in the provided knowledge base, say so instead of guessing."
-].join("\n");
-
-const danyState = {
-  lang: "si-LK",
-  history: [],
-  lastReply: "",
-  mediaRecorder: null,
-  activeStream: null,
-  audioChunks: [],
-  isRecording: false,
-  activeMimeType: "audio/mp4"
-};
-
-const modalEl = document.getElementById("danyModal");
-const openBtn = document.getElementById("openDanyBtn");
-const openMainBtn = document.getElementById("openDanyMainBtn");
-const openFloatBtn = document.getElementById("openDanyFloatBtn");
-const closeBtn = document.getElementById("closeDanyBtn");
-const textForm = document.getElementById("danyTextForm");
-const textInput = document.getElementById("danyTextInput");
-const micBtn = document.getElementById("danyMicBtn");
-const micStatusEl = document.getElementById("danyMicStatus");
-const badgeEl = document.getElementById("danyStatusBadge");
-const responseTextEl = document.getElementById("danyResponseText");
-const replayBtn = document.getElementById("danyReplayBtn");
-const langButtons = document.querySelectorAll(".dany-lang-btn");
-
-function openDanyModal() {
-  if (!modalEl) return;
-  modalEl.classList.remove("hidden");
-  modalEl.classList.add("flex");
-  if (textInput) textInput.focus();
-}
-
-function closeDanyModal() {
-  if (!modalEl) return;
-  stopVoiceRecordingIfActive(true);
-  stopSpeaking();
-  modalEl.classList.add("hidden");
-  modalEl.classList.remove("flex");
-}
-
-[openBtn, openMainBtn, openFloatBtn].forEach((btn) => {
-  if (btn) btn.addEventListener("click", openDanyModal);
-});
-
-if (closeBtn) closeBtn.addEventListener("click", closeDanyModal);
-
-if (modalEl) {
-  modalEl.addEventListener("click", (e) => {
-    if (e.target === modalEl) closeDanyModal();
-  });
-}
-
-langButtons.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    danyState.lang = btn.dataset.lang || "si-LK";
-    langButtons.forEach((b) => {
-      b.className = "dany-lang-btn text-xs px-2.5 py-1 rounded-full bg-emerald-900/60 text-emerald-100 hover:bg-emerald-900 cursor-pointer";
-    });
-    btn.className = "dany-lang-btn text-xs px-2.5 py-1 rounded-full bg-white text-emerald-900 font-semibold cursor-pointer";
-  });
-});
-
-function setResponseState(mode, text) {
-  if (responseTextEl) responseTextEl.textContent = text;
-  if (!badgeEl) return;
-
-  if (mode === "thinking") {
-    badgeEl.textContent = "Thinking...";
-    badgeEl.className = "text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-100 text-amber-800";
-  } else if (mode === "error") {
-    badgeEl.textContent = "Error";
-    badgeEl.className = "text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-red-100 text-red-700";
-  } else {
-    badgeEl.textContent = "Dany AI";
-    badgeEl.className = "text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-100 text-emerald-800";
+exports.handler = async (event) => {
+  if (event.httpMethod !== "POST") {
+    return {
+      statusCode: 405,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ error: "Method Not Allowed" })
+    };
   }
-}
-
-function stopSpeaking() {
-  if ("speechSynthesis" in window) {
-    window.speechSynthesis.cancel();
-  }
-}
-
-function speakReply(text) {
-  if (!("speechSynthesis" in window) || !text) return;
-  stopSpeaking();
-
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = danyState.lang;
-  utterance.rate = 1.0;
-
-  const voices = window.speechSynthesis.getVoices();
-  const prefix = danyState.lang.split("-")[0].toLowerCase();
-  const matchedVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(prefix));
-  if (matchedVoice) utterance.voice = matchedVoice;
-
-  window.speechSynthesis.speak(utterance);
-}
-
-if (replayBtn) {
-  replayBtn.addEventListener("click", () => {
-    if (danyState.lastReply) speakReply(danyState.lastReply);
-  });
-}
-
-async function sendToDany({ message = "", audioBase64 = "", audioMimeType = "audio/mp4" }) {
-  setResponseState("thinking", message ? `Checking: "${message}"` : "Processing voice...");
-  if (replayBtn) replayBtn.disabled = true;
 
   try {
-    const res = await fetch("/.netlify/functions/dany", {
-      method: "POST",
+    const {
+      message = "",
+      audioBase64 = "",
+      audioMimeType = "audio/mp4",
+      lang = "si-LK",
+      history = [],
+      knowledgeBase = ""
+    } = JSON.parse(event.body || "{}");
+
+    const apiKey = (process.env.GEMINI_API_KEY || "").trim();
+    if (!apiKey) {
+      return {
+        statusCode: 500,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ error: "Missing API key configuration." })
+      };
+    }
+
+    const systemInstruction = [
+      "You are Dany AI, a voice and chat assistant for Marketing Officers.",
+      "Do not mention provider names or institution names in your responses.",
+      "Answer concisely and accurately using the provided knowledge base for policy, valuation, FD, rental, and MO fuel figures.",
+      `Match the user's language (lang hint: ${lang}: si-LK = Sinhala, ta-IN = Tamil, en-US = English).`,
+      "If audio is provided, first understand the spoken query accurately, then answer directly.",
+      "If a figure or policy detail is not in the knowledge base, say so instead of guessing.",
+      "KNOWLEDGE BASE:",
+      knowledgeBase
+    ].join("\n");
+
+    const historyText = Array.isArray(history)
+      ? history
+          .slice(-6)
+          .map((h) => `${h.role === "user" ? "User" : "Dany"}: ${h.parts?.[0]?.text || ""}`)
+          .join("\n")
+      : "";
+
+    const fullPrompt = [
+      systemInstruction,
+      historyText ? `\nRecent conversation:\n${historyText}` : "",
+      `\nUser query: ${message || "(see attached audio)"}`
+    ].join("\n");
+
+    const url = "https://generativelanguage.googleapis.com/v1beta/interactions";
+    const modelsToTry = ["gemini-4-hydrogen", "gemini-3.5-flash-lite"];
+
+    let data = null;
+    let lastStatus = 503;
+    let lastError = "AI service request failed.";
+
+    for (const modelName of modelsToTry) {
+      const payload = audioBase64
+        ? {
+            model: modelName,
+            input: [
+              { type: "text", text: fullPrompt },
+              { type: "audio", mime_type: audioMimeType || "audio/mp4", data: audioBase64 }
+            ]
+          }
+        : {
+            model: modelName,
+            input: fullPrompt
+          };
+
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const response = await fetch(url, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": apiKey
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const rawText = await response.text();
+        lastStatus = response.status;
+
+        let parsed = {};
+        try {
+          parsed = rawText ? JSON.parse(rawText) : {};
+        } catch (_) {
+          parsed = { error: { message: rawText || "AI service request failed." } };
+        }
+
+        if (response.ok) {
+          data = parsed;
+          lastError = null;
+          break;
+        }
+
+        lastError = parsed.error?.message || "AI service request failed.";
+        const isBusy =
+          response.status === 429 ||
+          response.status === 503 ||
+          /high demand/i.test(lastError);
+
+        if (!isBusy) {
+          return {
+            statusCode: response.status,
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ error: lastError })
+          };
+        }
+
+        await new Promise((r) => setTimeout(r, 700 * (attempt + 1)));
+      }
+
+      if (!lastError) break;
+    }
+
+    if (lastError) {
+      return {
+        statusCode: lastStatus,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ error: "Service is busy right now. Please try again in a moment." })
+      };
+    }
+
+    let reply = "";
+    if (typeof data?.output === "string") {
+      reply = data.output;
+    } else if (Array.isArray(data?.outputs)) {
+      reply = data.outputs.map((o) => o.text || o.content || "").join("").trim();
+    } else if (data?.candidates?.[0]?.content?.parts) {
+      reply = data.candidates[0].content.parts.map((p) => p.text || "").join("").trim();
+    } else {
+      reply = data?.text || data?.response || "";
+    }
+
+    return {
+      statusCode: 200,
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        message,
-        audioBase64,
-        audioMimeType,
-        lang: danyState.lang,
-        history: danyState.history.slice(-6),
-        knowledgeBase: DANY_KNOWLEDGE_BASE
-      })
-    });
-
-    const data = await res.json();
-    if (!res.ok || data.error) {
-      throw new Error(data.error || "Request failed.");
-    }
-
-    const reply = (data.reply || "No response generated.").trim();
-    danyState.lastReply = reply;
-
-    if (message) {
-      danyState.history.push({ role: "user", parts: [{ text: message }] });
-    }
-    danyState.history.push({ role: "model", parts: [{ text: reply }] });
-
-    setResponseState("ok", reply);
-    if (replayBtn) replayBtn.disabled = false;
-    speakReply(reply);
-  } catch (err) {
-    setResponseState("error", `Dany AI error: ${err.message || "Unable to connect."}`);
-  }
-}
-
-if (textForm) {
-  textForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const query = textInput ? textInput.value.trim() : "";
-    if (!query) return;
-    if (textInput) textInput.value = "";
-    await sendToDany({ message: query });
-  });
-}
-
-function pickSupportedMimeType() {
-  if (typeof MediaRecorder === "undefined" || typeof MediaRecorder.isTypeSupported !== "function") {
-    return "";
-  }
-  const candidates = ["audio/mp4", "audio/webm;codecs=opus", "audio/webm", "audio/ogg"];
-  return candidates.find((type) => MediaRecorder.isTypeSupported(type)) || "";
-}
-
-function blobToBase64(blob) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onloadend = () => {
-      const result = String(reader.result || "");
-      const base64 = result.includes(",") ? result.split(",")[1] : result;
-      resolve(base64);
+      body: JSON.stringify({ reply: reply || "No response generated." })
     };
-    reader.onerror = reject;
-    reader.readAsDataURL(blob);
-  });
-}
-
-function cleanupStream() {
-  if (danyState.activeStream) {
-    danyState.activeStream.getTracks().forEach((track) => track.stop());
-    danyState.activeStream = null;
+  } catch (err) {
+    return {
+      statusCode: 500,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ error: err.message || "Function error" })
+    };
   }
-}
-
-function resetMicUi() {
-  if (micBtn) {
-    micBtn.classList.remove("bg-rose-600", "pulse-ring");
-    micBtn.classList.add("bg-emerald-700");
-  }
-  if (micStatusEl) micStatusEl.textContent = "Tap to speak";
-}
-
-async function startVoiceRecording() {
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-    setResponseState("error", "Dany AI error: Microphone is not supported in this browser.");
-    return;
-  }
-
-  stopSpeaking();
-  const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-  const mimeType = pickSupportedMimeType();
-  danyState.activeStream = stream;
-  danyState.activeMimeType = mimeType || "audio/mp4";
-  danyState.audioChunks = [];
-
-  const recorder = mimeType
-    ? new MediaRecorder(stream, { mimeType })
-    : new MediaRecorder(stream);
-
-  recorder.ondataavailable = (event) => {
-    if (event.data && event.data.size > 0) {
-      danyState.audioChunks.push(event.data);
-    }
-  };
-
-  recorder.onstop = async () => {
-    const discard = Boolean(danyState.discardNextRecording);
-    danyState.discardNextRecording = false;
-    cleanupStream();
-    resetMicUi();
-
-    const blob = new Blob(danyState.audioChunks, { type: danyState.activeMimeType });
-    danyState.audioChunks = [];
-    danyState.mediaRecorder = null;
-
-    if (discard || !blob.size) {
-      if (!discard) {
-        setResponseState("error", "Dany AI error: No voice audio captured.");
-      }
-      return;
-    }
-
-    if (micStatusEl) micStatusEl.textContent = "Sending voice...";
-    const audioBase64 = await blobToBase64(blob);
-    await sendToDany({
-      message: "",
-      audioBase64,
-      audioMimeType: danyState.activeMimeType
-    });
-    resetMicUi();
-  };
-
-  danyState.mediaRecorder = recorder;
-  danyState.discardNextRecording = false;
-  danyState.isRecording = true;
-  recorder.start();
-
-  if (micBtn) {
-    micBtn.classList.remove("bg-emerald-700");
-    micBtn.classList.add("bg-rose-600", "pulse-ring");
-  }
-  if (micStatusEl) micStatusEl.textContent = "Recording... Tap mic again to send";
-}
-
-function stopVoiceRecordingIfActive(discard = false) {
-  danyState.discardNextRecording = discard;
-  if (danyState.mediaRecorder && danyState.isRecording) {
-    danyState.isRecording = false;
-    try {
-      danyState.mediaRecorder.stop();
-    } catch (_) {
-      cleanupStream();
-      resetMicUi();
-    }
-  } else {
-    cleanupStream();
-    resetMicUi();
-  }
-}
-
-if (micBtn) {
-  micBtn.addEventListener("click", async () => {
-    try {
-      if (!danyState.isRecording) {
-        await startVoiceRecording();
-      } else {
-        stopVoiceRecordingIfActive(false);
-      }
-    } catch (err) {
-      stopVoiceRecordingIfActive(true);
-      setResponseState("error", `Dany AI error: ${err.message || "Microphone permission denied."}`);
-    }
-  });
-}
+};
