@@ -2,650 +2,422 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Marketing Officer's Toolbox • Dany AI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MO Toolbox • Central Finance PLC</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '"Noto Sans Sinhala"', '"Noto Sans Tamil"', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            cf: {
+              forest: '#005030',
+              dark: '#003821',
+              lime: '#70A83B',
+              amber: '#F59E0B',
+              orange: '#F97316',
+            },
+          },
+        },
+      },
+    };
+  </script>
   <style>
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    body { -webkit-tap-highlight-color: transparent; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .module-panel { display: none; animation: fadeIn 0.2s ease-out; }
+    .module-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-    .dany-modal-backdrop {
-      background: rgba(15, 23, 42, 0.55);
-      backdrop-filter: blur(4px);
-    }
-    .pulse-ring {
-      animation: pulseRing 1.4s infinite;
-    }
-    @keyframes pulseRing {
-      0% { box-shadow: 0 0 0 0 rgba(4, 120, 87, 0.45); }
-      70% { box-shadow: 0 0 0 14px rgba(4, 120, 87, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(4, 120, 87, 0); }
+    .nav-btn.active {
+      background: #005030;
+      color: #ffffff;
+      border-color: #005030;
+      box-shadow: 0 4px 12px rgba(0, 80, 48, 0.2);
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+<body class="bg-slate-100 text-slate-900 font-sans antialiased min-h-screen flex flex-col">
 
   <!-- Top Header -->
-  <header class="bg-emerald-900 text-white shadow-md sticky top-0 z-30">
+  <header class="bg-cf-forest text-white shadow-md sticky top-0 z-40">
     <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
-      <div>
-        <h1 class="text-lg sm:text-xl font-bold tracking-tight">Marketing Officer's Toolbox</h1>
-        <p class="text-xs text-emerald-200">Field Operations &amp; Calculators</p>
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-cf-amber shrink-0 font-display font-extrabold text-sm">
+          MO
+        </div>
+        <div>
+          <h1 class="font-display text-base sm:text-lg font-extrabold tracking-tight leading-tight">
+            Marketing Officers Toolbox
+          </h1>
+          <p class="text-[11px] text-emerald-100/85 font-medium">
+            Valuation • Fuel • Credit Guidelines • Rental
+          </p>
+        </div>
       </div>
-      <div class="flex items-center gap-2">
-        <span class="hidden sm:inline-block bg-emerald-800 text-emerald-100 text-xs font-semibold px-3 py-1.5 rounded-full border border-emerald-700">
-          Dany Live
-        </span>
-        <button
-          id="openDanyBtn"
-          type="button"
-          class="bg-white text-emerald-900 hover:bg-emerald-50 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-full shadow transition cursor-pointer"
-        >
-          Hey Dany
+      <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-cf-lime/25 text-white border border-cf-lime/50 shrink-0">
+        2026 Active
+      </span>
+    </div>
+    <div class="h-1 w-full bg-gradient-to-r from-cf-lime via-cf-amber to-cf-orange"></div>
+
+    <!-- Module Navigation Bar -->
+    <nav class="bg-white border-b border-slate-200 text-slate-700">
+      <div class="max-w-5xl mx-auto px-3 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <button type="button" data-module="tw" class="nav-btn active shrink-0 px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold transition cursor-pointer">
+          3-Wheeler Lease
+        </button>
+        <button type="button" data-module="fuel" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold transition cursor-pointer">
+          Fuel Allowance
+        </button>
+        <button type="button" data-module="products" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold transition cursor-pointer">
+          Credit Guidelines
+        </button>
+        <button type="button" data-module="rental" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold transition cursor-pointer">
+          Rental Calculator
+        </button>
+        <button type="button" data-module="fd" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold transition cursor-pointer">
+          FD Calculator
         </button>
       </div>
-    </div>
+    </nav>
   </header>
 
-  <!-- Main Content -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
-    <!-- Quick Assistant Banner -->
-    <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div>
-          <h2 class="text-base font-bold text-slate-900">Quick Assistant</h2>
-          <p class="text-sm text-slate-600 mt-0.5">
-            Ask policy, valuation, FD, rental, or MO fuel questions by voice or text in Sinhala, Tamil, or English.
-          </p>
-        </div>
-        <button
-          id="openDanyMainBtn"
-          type="button"
-          class="bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition cursor-pointer"
-        >
-          Open Dany AI
-        </button>
-      </div>
-    </section>
-
-    <!-- Calculators Grid -->
-    <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-      <!-- Three-Wheeler / Vehicle Max Lease -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
-        <h3 class="font-bold text-slate-900 text-sm">Three-Wheeler / Vehicle Valuation Lookup</h3>
-        <div class="flex gap-2">
-          <input
-            id="twSearchInput"
-            type="text"
-            placeholder="Model or Year (e.g., Bajaj RE 2018)"
-            class="flex-1 border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
-          />
-          <button
-            id="twSearchBtn"
-            type="button"
-            class="bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold px-4 py-2 rounded-xl cursor-pointer"
-          >
-            Check
-          </button>
-        </div>
-        <p id="twResult" class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl p-3">
-          Enter model/year to check max lease reference from your table.
-        </p>
-      </div>
-
-      <!-- MO Fuel Allowance Calculator -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
-        <h3 class="font-bold text-slate-900 text-sm">MO Fuel Allowance Calculator</h3>
-        <div class="grid grid-cols-2 gap-2">
-          <input
-            id="fuelKmInput"
-            type="number"
-            min="0"
-            placeholder="Distance (km)"
-            class="border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
-          />
-          <input
-            id="fuelRateInput"
-            type="number"
-            min="0"
-            step="0.01"
-            placeholder="Rate per km (LKR)"
-            class="border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
-          />
-        </div>
-        <button
-          id="fuelCalcBtn"
-          type="button"
-          class="w-full bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold px-4 py-2 rounded-xl cursor-pointer"
-        >
-          Calculate Fuel Allowance
-        </button>
-        <p id="fuelResult" class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl p-3">
-          Enter km and rate per km to compute allowance.
-        </p>
-      </div>
-
-      <!-- FD Interest Calculator -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
-        <h3 class="font-bold text-slate-900 text-sm">FD Interest Calculator</h3>
-        <div class="grid grid-cols-3 gap-2">
-          <input
-            id="fdAmountInput"
-            type="number"
-            min="0"
-            placeholder="Amount (LKR)"
-            class="border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
-          />
-          <input
-            id="fdRateInput"
-            type="number"
-            min="0"
-            step="0.01"
-            placeholder="Annual Rate (%)"
-            class="border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
-          />
-          <input
-            id="fdMonthsInput"
-            type="number"
-            min="1"
-            placeholder="Months"
-            class="border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
-          />
-        </div>
-        <button
-          id="fdCalcBtn"
-          type="button"
-          class="w-full bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold px-4 py-2 rounded-xl cursor-pointer"
-        >
-          Calculate FD Maturity
-        </button>
-        <p id="fdResult" class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl p-3">
-          Enter amount, annual rate (%), and tenor in months.
-        </p>
-      </div>
-
-      <!-- Product Guidelines Reference -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2">
-        <h3 class="font-bold text-slate-900 text-sm">Product Guidelines Summary</h3>
-        <p class="text-xs text-slate-600">
-          Add your exact product rules, professionals limits, and ABW policies inside <code class="bg-slate-100 px-1 rounded">DANY_KNOWLEDGE_BASE</code> in the script below so Dany AI answers directly from your figures.
-        </p>
-        <button
-          type="button"
-          onclick="openDanyModal()"
-          class="text-xs font-semibold text-emerald-700 hover:text-emerald-900 cursor-pointer"
-        >
-          Ask Dany AI about Guidelines &rarr;
-        </button>
-      </div>
-    </section>
-  </main>
-
-  <!-- Floating Trigger -->
-  <button
-    id="openDanyFloatBtn"
-    type="button"
-    aria-label="Open Dany AI"
-    class="fixed bottom-16 right-5 z-30 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm px-4 py-3 rounded-full shadow-lg flex items-center gap-2 cursor-pointer"
-  >
-    <span>Hey Dany</span>
-  </button>
-
-  <!-- Footer -->
-  <footer class="text-center text-xs text-slate-400 py-6">
-    Marketing Officer's Toolbox &bull; Dany AI
-  </footer>
-
-  <!-- Dany AI Modal -->
-  <div
-    id="danyModal"
-    class="fixed inset-0 z-50 hidden dany-modal-backdrop items-center justify-center p-4"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="danyModalTitle"
-  >
-    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden border border-slate-200">
-      <!-- Modal Header -->
-      <div class="bg-emerald-800 text-white px-4 py-3 flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-emerald-300 inline-block"></span>
-          <span id="danyModalTitle" class="font-bold text-sm">Dany AI</span>
-        </div>
-
-        <div class="flex items-center gap-1.5">
-          <button type="button" data-lang="si-LK" class="dany-lang-btn text-xs px-2.5 py-1 rounded-full bg-white text-emerald-900 font-semibold cursor-pointer">සිංහල</button>
-          <button type="button" data-lang="ta-IN" class="dany-lang-btn text-xs px-2.5 py-1 rounded-full bg-emerald-900/60 text-emerald-100 hover:bg-emerald-900 cursor-pointer">தமிழ்</button>
-          <button type="button" data-lang="en-US" class="dany-lang-btn text-xs px-2.5 py-1 rounded-full bg-emerald-900/60 text-emerald-100 hover:bg-emerald-900 cursor-pointer">EN</button>
-          <button
-            id="closeDanyBtn"
-            type="button"
-            aria-label="Close"
-            class="ml-1 text-emerald-100 hover:text-white text-lg leading-none px-1.5 cursor-pointer"
-          >
-            &times;
-          </button>
-        </div>
-      </div>
-
-      <!-- Modal Body -->
-      <div class="p-4 space-y-4">
-        <p id="danyPromptHint" class="text-xs text-slate-500 text-center">
-          Mic ඔබලා කතා කරලා ආයෙත් Mic ඔබන්න — නැත්නම් පහළින් type කරන්න.
-        </p>
-
-        <!-- Text Input -->
-        <form id="danyTextForm" class="flex items-center gap-2">
-          <input
-            id="danyTextInput"
-            type="text"
-            placeholder="Ask Dany: ABW, Professionals, MO fuel, FD"
-            class="flex-1 border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
-          />
-          <button
-            type="submit"
-            class="bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold px-4 py-2 rounded-xl cursor-pointer"
-          >
-            Ask
-          </button>
-        </form>
-
-        <!-- Response Box -->
-        <div id="danyResponseBox" class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 min-h-[104px] flex flex-col justify-between gap-2">
-          <div class="flex items-center justify-between gap-2">
-            <span id="danyStatusBadge" class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-200 text-slate-700">
-              Ready
-            </span>
-            <button
-              id="danyReplayBtn"
-              type="button"
-              class="text-xs font-semibold text-emerald-700 hover:text-emerald-900 disabled:opacity-40 cursor-pointer"
-              disabled
-            >
-              Replay Voice
-            </button>
-          </div>
-          <p id="danyResponseText" class="text-sm text-slate-700 whitespace-pre-line">
-            Ask a question by voice or text.
-          </p>
-        </div>
-
-        <!-- Mic Controls -->
-        <div class="flex flex-col items-center pt-1">
-          <button
-            id="danyMicBtn"
-            type="button"
-            aria-label="Record voice"
-            class="w-16 h-16 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white flex items-center justify-center shadow-md transition cursor-pointer"
-          >
-            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4m-4 0h8" />
-            </svg>
-          </button>
-          <span id="danyMicStatus" class="text-xs text-slate-500 mt-2">Tap to speak</span>
-        </div>
-      </div>
-    </div>
+  <!-- Toast Banner -->
+  <div id="toastBanner" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 rounded-xl px-4 py-2.5 text-xs font-bold shadow-lg bg-cf-forest text-white flex items-center gap-2">
+    <span id="toastMessage"></span>
   </div>
 
-  <script>
-    // Replace these sample rows with your exact Three-Wheeler / Product Guidelines data
-    const THREE_WHEELER_TABLE = [
-      // Example: { model: "Bajaj RE", year: "2018", maxLease: 850000 }
-    ];
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-5 space-y-6">
 
-    const DANY_KNOWLEDGE_BASE = [
-      "Assist field officers with leasing, valuation queues, fixed deposits, product guidelines, and MO fuel allowance rules.",
-      "Always respond clearly and concisely in the user's selected language.",
-      "Do not mention provider names or institution names in responses.",
-      "If a figure or policy detail is not in the provided knowledge base, say so instead of guessing."
-    ].join("\n");
+    <!-- ================================================================ -->
+    <!-- MODULE 1: THREE-WHEELER LEASE ELIGIBILITY CALCULATOR             -->
+    <!-- ================================================================ -->
+    <section id="module-tw" class="module-panel active max-w-md mx-auto space-y-4">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">1. Select Brand</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-brand="BAJAJ" class="tw-brand-btn py-3 px-2 rounded-xl border-2 text-center font-display text-sm font-bold transition cursor-pointer">Bajaj</button>
+            <button type="button" data-brand="PIAGGIO" class="tw-brand-btn py-3 px-2 rounded-xl border-2 text-center font-display text-sm font-bold transition cursor-pointer">Piaggio Ape</button>
+            <button type="button" data-brand="TVS" class="tw-brand-btn py-3 px-2 rounded-xl border-2 text-center font-display text-sm font-bold transition cursor-pointer">TVS King</button>
+          </div>
+        </div>
 
-    // Three-Wheeler Lookup
-    const twSearchBtn = document.getElementById("twSearchBtn");
-    const twSearchInput = document.getElementById("twSearchInput");
-    const twResult = document.getElementById("twResult");
-    if (twSearchBtn) {
-      twSearchBtn.addEventListener("click", () => {
-        const q = (twSearchInput?.value || "").trim().toLowerCase();
-        if (!q) {
-          twResult.textContent = "Please enter a model or year.";
-          return;
-        }
-        if (!THREE_WHEELER_TABLE.length) {
-          twResult.textContent = "No valuation rows loaded yet. Paste your exact Three-Wheeler table into THREE_WHEELER_TABLE.";
-          return;
-        }
-        const match = THREE_WHEELER_TABLE.find(
-          (row) => `${row.model} ${row.year}`.toLowerCase().includes(q)
-        );
-        twResult.textContent = match
-          ? `${match.model} (${match.year}) — Max Lease: LKR ${Number(match.maxLease).toLocaleString()}`
-          : "No matching record found in THREE_WHEELER_TABLE.";
-      });
-    }
+        <div class="space-y-3 pt-1">
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">2. Vehicle Details</label>
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="twRegInput" class="text-xs font-semibold text-slate-700">Registration Number</label>
+              <span id="twMatchBadge" class="hidden text-[11px] font-bold px-2 py-0.5 rounded-md bg-cf-lime/15 text-cf-forest">Matched</span>
+            </div>
+            <input type="text" id="twRegInput" autocomplete="off" autocapitalize="characters"
+              placeholder="e.g. WP ABW-4521 or Registered 2026"
+              class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-3 text-sm font-bold uppercase text-slate-900 focus:border-cf-forest focus:bg-white focus:outline-none focus:ring-2 focus:ring-cf-forest/20" />
+          </div>
 
-    // MO Fuel Allowance Calculator
-    const fuelCalcBtn = document.getElementById("fuelCalcBtn");
-    if (fuelCalcBtn) {
-      fuelCalcBtn.addEventListener("click", () => {
-        const km = parseFloat(document.getElementById("fuelKmInput")?.value || "0");
-        const rate = parseFloat(document.getElementById("fuelRateInput")?.value || "0");
-        const out = document.getElementById("fuelResult");
-        if (km <= 0 || rate <= 0) {
-          out.textContent = "Enter valid distance (km) and rate per km (LKR).";
-          return;
-        }
-        const total = km * rate;
-        out.textContent = `Fuel Allowance: LKR ${total.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} (${km} km × LKR ${rate})`;
-      });
-    }
+          <div>
+            <label for="twYomSelect" class="block text-xs font-semibold text-slate-700 mb-1">Year of Manufacture (YOM)</label>
+            <select id="twYomSelect"
+              class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-3 text-sm font-bold text-slate-900 focus:border-cf-forest focus:bg-white focus:outline-none focus:ring-2 focus:ring-cf-forest/20 cursor-pointer">
+            </select>
+          </div>
+        </div>
+      </div>
 
-    // FD Maturity Calculator (simple interest)
-    const fdCalcBtn = document.getElementById("fdCalcBtn");
-    if (fdCalcBtn) {
-      fdCalcBtn.addEventListener("click", () => {
-        const principal = parseFloat(document.getElementById("fdAmountInput")?.value || "0");
-        const annualRate = parseFloat(document.getElementById("fdRateInput")?.value || "0");
-        const months = parseFloat(document.getElementById("fdMonthsInput")?.value || "0");
-        const out = document.getElementById("fdResult");
-        if (principal <= 0 || annualRate <= 0 || months <= 0) {
-          out.textContent = "Enter valid amount, annual rate (%), and tenor in months.";
-          return;
-        }
-        const interest = principal * (annualRate / 100) * (months / 12);
-        const maturity = principal + interest;
-        out.textContent = `Interest: LKR ${interest.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} | Maturity: LKR ${maturity.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-      });
-    }
+      <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+        <div id="twTopBanner" class="bg-gradient-to-br from-cf-forest to-cf-dark px-5 py-5 text-white transition-colors duration-300">
+          <div class="flex items-center justify-between gap-2">
+            <span id="twBrandBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase bg-white/15">BAJAJ</span>
+            <span id="twLtvBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-cf-lime text-white">60% Standard LTV</span>
+          </div>
+          <div class="mt-3.5">
+            <p class="text-xs font-medium text-emerald-100/90">Eligible Lease Amount</p>
+            <div id="twEligibleLkr" class="font-display text-3xl font-extrabold tracking-tight mt-0.5">LKR 0</div>
+          </div>
+        </div>
+        <div class="p-4 space-y-3">
+          <div class="flex items-center justify-between text-xs bg-slate-50 rounded-xl px-3.5 py-2.5 border border-slate-200/70">
+            <div>
+              <span class="text-slate-400 block text-[11px]">Reference Series</span>
+              <span id="twSeriesLabel" class="font-bold text-slate-900">-</span>
+            </div>
+            <div class="text-right">
+              <span class="text-slate-400 block text-[11px]">YOM</span>
+              <span id="twYomLabel" class="font-bold text-slate-900">-</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" id="twCopyBtn" class="rounded-xl bg-cf-forest hover:bg-cf-dark text-white font-semibold text-xs py-3 px-3 transition active:scale-95 cursor-pointer">
+              Copy Quote
+            </button>
+            <button type="button" id="twResetBtn" class="rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs py-3 px-3 transition active:scale-95 cursor-pointer">
+              Reset
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    // Dany AI Modal & Voice State
-    const danyState = {
-      lang: "si-LK",
-      history: [],
-      lastReply: "",
-      mediaRecorder: null,
-      activeStream: null,
-      audioChunks: [],
-      isRecording: false,
-      discardNextRecording: false,
-      activeMimeType: "audio/mp4"
-    };
+    <!-- ================================================================ -->
+    <!-- MODULE 2: MARKETING STAFF FUEL ALLOWANCE CALCULATOR              -->
+    <!-- ================================================================ -->
+    <section id="module-fuel" class="module-panel max-w-md mx-auto space-y-4">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-4">
+        <h2 class="font-display text-sm font-bold text-cf-forest">Cycle Inputs &amp; Parameters</h2>
+        <div>
+          <label for="fuelDesig" class="block text-xs font-semibold text-slate-700 mb-1.5">Staff Designation</label>
+          <select id="fuelDesig" class="w-full rounded-xl border border-slate-300 py-3 px-3.5 text-sm text-slate-900 font-bold bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-cf-forest/20 cursor-pointer"></select>
+        </div>
+        <div class="pt-1 border-t border-slate-100">
+          <label for="fuelAchieved" class="block text-xs font-semibold text-slate-700 mb-1.5">Actual Achieved New Business (LKR)</label>
+          <input type="number" id="fuelAchieved" step="100000" placeholder="Enter achieved amount" class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white py-3 px-3.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-cf-forest/20" />
+        </div>
+        <div class="pt-2 border-t border-slate-100">
+          <label for="fuelCollection" class="block text-xs font-semibold text-slate-700 mb-1.5">3-Month Collection Ratio (%)</label>
+          <input type="number" id="fuelCollection" min="0" max="100" step="0.1" placeholder="e.g. 68.5" class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white py-3 px-3.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-cf-forest/20" />
+          <div class="flex justify-between items-center text-[11px] text-slate-500 mt-2">
+            <span>Min threshold: 50%</span>
+            <span id="fuelTierLabel" class="font-semibold text-cf-forest">Bracket: Pending input</span>
+          </div>
+        </div>
+        <div class="pt-2 border-t border-slate-100">
+          <label for="fuelPrice" class="block text-xs font-semibold text-slate-700 mb-1.5">Prevailing Fuel Price per Liter (LKR)</label>
+          <input type="number" id="fuelPrice" value="370" step="1" class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white py-3 px-3.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-cf-forest/20" />
+        </div>
+      </div>
 
-    const modalEl = document.getElementById("danyModal");
-    const openBtn = document.getElementById("openDanyBtn");
-    const openMainBtn = document.getElementById("openDanyMainBtn");
-    const openFloatBtn = document.getElementById("openDanyFloatBtn");
-    const closeBtn = document.getElementById("closeDanyBtn");
-    const textForm = document.getElementById("danyTextForm");
-    const textInput = document.getElementById("danyTextInput");
-    const micBtn = document.getElementById("danyMicBtn");
-    const micStatusEl = document.getElementById("danyMicStatus");
-    const badgeEl = document.getElementById("danyStatusBadge");
-    const responseTextEl = document.getElementById("danyResponseText");
-    const replayBtn = document.getElementById("danyReplayBtn");
-    const langButtons = document.querySelectorAll(".dany-lang-btn");
+      <div class="bg-gradient-to-br from-cf-forest to-cf-dark text-white rounded-2xl shadow-lg p-5">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="font-display text-[11px] font-bold tracking-wider text-emerald-200 uppercase">Entitlement Summary</h2>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-cf-amber text-slate-900">LKR</span>
+        </div>
+        <span class="text-xs text-emerald-100/85 block font-medium">Total Payable Fuel Allowance</span>
+        <div id="fuelTotalAmount" class="font-display text-3xl font-extrabold tracking-tight mt-1">LKR 0.00</div>
+      </div>
 
-    function openDanyModal() {
-      if (!modalEl) return;
-      modalEl.classList.remove("hidden");
-      modalEl.classList.add("flex");
-      if (textInput) textInput.focus();
-    }
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" onclick="window.print()" class="bg-cf-forest hover:bg-cf-dark text-white font-semibold py-3 rounded-xl text-xs cursor-pointer">Print Summary</button>
+        <button type="button" id="fuelResetBtn" class="bg-cf-orange hover:bg-orange-600 text-white font-semibold py-3 rounded-xl text-xs cursor-pointer">Reset</button>
+      </div>
+    </section>
 
-    function closeDanyModal() {
-      if (!modalEl) return;
-      stopVoiceRecordingIfActive(true);
-      stopSpeaking();
-      modalEl.classList.add("hidden");
-      modalEl.classList.remove("flex");
-    }
+    <!-- ================================================================ -->
+    <!-- MODULE 3: CREDIT GUIDELINES EXPLORER (EN / SI / TA)              -->
+    <!-- ================================================================ -->
+    <section id="module-products" class="module-panel space-y-5">
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 id="cgTitle" class="text-base font-extrabold text-slate-900">Credit Guidelines</h2>
+            <p id="cgSubtitle" class="text-xs text-slate-500">Filter by category or search across all 20 credit products</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200">
+              <button type="button" data-lang="en" class="cg-lang-btn px-3 py-1 rounded-lg text-xs font-bold cursor-pointer">English</button>
+              <button type="button" data-lang="si" class="cg-lang-btn px-3 py-1 rounded-lg text-xs font-bold cursor-pointer">සිංහල</button>
+              <button type="button" data-lang="ta" class="cg-lang-btn px-3 py-1 rounded-lg text-xs font-bold cursor-pointer">தமிழ்</button>
+            </div>
+            <select id="cgQuickSelect" class="bg-white border border-slate-300 text-slate-800 font-semibold text-xs rounded-xl px-3 py-2 max-w-[200px] truncate cursor-pointer"></select>
+          </div>
+        </div>
 
-    [openBtn, openMainBtn, openFloatBtn].forEach((btn) => {
-      if (btn) btn.addEventListener("click", openDanyModal);
-    });
-    if (closeBtn) closeBtn.addEventListener("click", closeDanyModal);
-    if (modalEl) {
-      modalEl.addEventListener("click", (e) => {
-        if (e.target === modalEl) closeDanyModal();
-      });
-    }
+        <input id="cgSearchInput" type="text" placeholder="Search product, vehicle model, or customer segment..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-cf-forest/20" />
+        <div id="cgCategoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 border-b border-slate-200"></div>
+        <div id="cgProductGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+      </div>
 
-    langButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        danyState.lang = btn.dataset.lang || "si-LK";
-        langButtons.forEach((b) => {
-          b.className = "dany-lang-btn text-xs px-2.5 py-1 rounded-full bg-emerald-900/60 text-emerald-100 hover:bg-emerald-900 cursor-pointer";
-        });
-        btn.className = "dany-lang-btn text-xs px-2.5 py-1 rounded-full bg-white text-emerald-900 font-semibold cursor-pointer";
-      });
-    });
+      <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-md">
+        <div id="cgDetailBanner" class="p-5 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <span id="cgDetailCategory" class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-white/15 border border-white/25">Category</span>
+            <h3 id="cgDetailName" class="text-xl sm:text-2xl font-extrabold mt-2">Product Name</h3>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs shrink-0">
+            <div class="bg-black/15 rounded-xl px-3 py-2 border border-white/15">
+              <div id="cgMetricExpLabel" class="text-[10px] text-white/80">Exposure</div>
+              <div id="cgQuickExposure" class="font-bold truncate max-w-[140px]">-</div>
+            </div>
+            <div class="bg-black/15 rounded-xl px-3 py-2 border border-white/15">
+              <div id="cgMetricTenLabel" class="text-[10px] text-white/80">Tenure</div>
+              <div id="cgQuickTenure" class="font-bold">-</div>
+            </div>
+            <div class="bg-black/15 rounded-xl px-3 py-2 border border-white/15">
+              <div id="cgMetricGuaLabel" class="text-[10px] text-white/80">Guarantors</div>
+              <div id="cgQuickGuarantors" class="font-bold">-</div>
+            </div>
+            <div class="bg-black/15 rounded-xl px-3 py-2 border border-white/15">
+              <div id="cgMetricSdLabel" class="text-[10px] text-white/80">Stamp Duty</div>
+              <div id="cgQuickStampDuty" class="font-bold truncate max-w-[140px]">-</div>
+            </div>
+          </div>
+        </div>
+        <div id="cgAttributesGrid" class="p-5 grid grid-cols-1 md:grid-cols-2 gap-4 bg-white"></div>
+        <div class="px-5 py-3.5 bg-rose-50 border-t border-rose-200">
+          <p id="cgDeviationNotice" class="text-xs sm:text-sm font-bold text-rose-700"></p>
+        </div>
+      </div>
+    </section>
 
-    function setResponseState(mode, text) {
-      if (responseTextEl) responseTextEl.textContent = text;
-      if (!badgeEl) return;
+    <!-- ================================================================ -->
+    <!-- MODULE 4: RENTAL CALCULATION                                     -->
+    <!-- ================================================================ -->
+    <section id="module-rental" class="module-panel max-w-3xl mx-auto space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+        <h2 class="font-display text-base font-bold text-cf-forest">Facility &amp; Charge Parameters</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="sm:col-span-2">
+            <label for="rentProduct" class="block text-xs font-semibold text-slate-600 mb-1">Facility Product</label>
+            <select id="rentProduct" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-bold">
+              <option value="HP">HP (Stamp Duty 1% of Receivable)</option>
+              <option value="Leasing" selected>Leasing (Stamp Duty 2% of Receivable)</option>
+              <option value="Auto Loan">Auto Loan (Stamp Duty 0.1% of Facility)</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="rentAmount" class="block text-xs font-semibold text-slate-600 mb-1">Facility Amount (Rs)</label>
+            <input type="text" id="rentAmount" value="18,000,000" inputmode="numeric" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-bold font-mono" />
+          </div>
+          <div>
+            <label for="rentIrr" class="block text-xs font-semibold text-slate-600 mb-1">Annual Rate (%)</label>
+            <input type="number" id="rentIrr" value="16" step="0.1" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-bold font-mono" />
+          </div>
+          <div>
+            <label for="rentPeriod" class="block text-xs font-semibold text-slate-600 mb-1">Period (Months)</label>
+            <input type="number" id="rentPeriod" value="60" step="1" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-bold font-mono" />
+          </div>
+        </div>
 
-      if (mode === "thinking") {
-        badgeEl.textContent = "Thinking...";
-        badgeEl.className = "text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-100 text-amber-800";
-      } else if (mode === "error") {
-        badgeEl.textContent = "Error";
-        badgeEl.className = "text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-red-100 text-red-700";
-      } else {
-        badgeEl.textContent = "Dany AI";
-        badgeEl.className = "text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-100 text-emerald-800";
-      }
-    }
+        <!-- Charges -->
+        <div class="border-t border-slate-200 pt-4 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
+              <div class="flex justify-between items-center text-xs font-bold">
+                <span>Stamp Duty</span>
+                <span id="rentSdPreview" class="font-mono text-cf-forest">Rs 0.00</span>
+              </div>
+              <p id="rentSdHint" class="text-[11px] text-slate-500">2% of Base Receivable</p>
+              <label class="flex items-center gap-2 text-xs cursor-pointer">
+                <input type="checkbox" id="rentCapSd" checked class="accent-cf-forest" /> Capitalize
+              </label>
+            </div>
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
+              <div class="flex justify-between items-center text-xs font-bold">
+                <span>BIC</span>
+                <span id="rentBicPreview" class="font-mono text-cf-forest">Rs 0.00</span>
+              </div>
+              <select id="rentBicMode" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-semibold">
+                <option value="0" selected>None (0%)</option>
+                <option value="1">1% of Facility</option>
+                <option value="2">2% of Facility</option>
+                <option value="manual">Manual (Rs)</option>
+              </select>
+              <input type="text" id="rentBicManual" value="0" disabled class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-mono disabled:bg-slate-100" />
+              <label class="flex items-center gap-2 text-xs cursor-pointer">
+                <input type="checkbox" id="rentCapBic" class="accent-cf-forest" /> Capitalize
+              </label>
+            </div>
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
+              <div class="flex justify-between items-center text-xs font-bold">
+                <span>Insurance</span>
+                <span id="rentInsPreview" class="font-mono text-cf-forest">Rs 0.00</span>
+              </div>
+              <input type="text" id="rentInsAmount" value="0" inputmode="numeric" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-mono" />
+              <label class="flex items-center gap-2 text-xs cursor-pointer">
+                <input type="checkbox" id="rentCapIns" class="accent-cf-forest" /> Capitalize
+              </label>
+            </div>
+          </div>
+        </div>
 
-    function stopSpeaking() {
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
-    }
+        <!-- Bulk Rentals -->
+        <div class="border-t border-slate-200 pt-4 space-y-2">
+          <div class="text-xs font-bold text-slate-700">Bulk Rentals</div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <input type="number" id="rentBulkMonth" value="12" min="1" placeholder="Month" class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono" />
+            <input type="text" id="rentBulkAmount" value="500,000" inputmode="numeric" placeholder="Amount (Rs)" class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono" />
+            <button type="button" id="rentAddBulkBtn" class="bg-cf-forest text-white text-xs font-bold rounded-xl py-2 cursor-pointer">Add Bulk</button>
+            <button type="button" id="rentClearBulksBtn" class="border border-slate-300 text-slate-700 text-xs font-bold rounded-xl py-2 cursor-pointer">Clear Bulks</button>
+          </div>
+          <div id="rentBulkList" class="flex flex-wrap gap-2 pt-1"></div>
+        </div>
 
-    function speakReply(text) {
-      if (!("speechSynthesis" in window) || !text) return;
-      stopSpeaking();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = danyState.lang;
-      utterance.rate = 1.0;
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2">
+          <button type="button" id="rentCalcBtn" class="col-span-2 bg-cf-forest hover:bg-cf-dark text-white font-bold text-sm py-3 rounded-xl cursor-pointer">Calculate</button>
+          <button type="button" id="rentCsvBtn" class="border border-slate-300 text-slate-700 font-semibold text-xs py-2.5 rounded-xl cursor-pointer">Export CSV</button>
+          <button type="button" id="rentResetBtn" class="bg-cf-orange text-white font-semibold text-xs py-2.5 rounded-xl cursor-pointer">Reset</button>
+        </div>
+      </div>
 
-      const voices = window.speechSynthesis.getVoices();
-      const prefix = danyState.lang.split("-")[0].toLowerCase();
-      const matchedVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(prefix));
-      if (matchedVoice) utterance.voice = matchedVoice;
+      <!-- Rental Results -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-md space-y-4">
+        <div class="bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-bold text-cf-forest uppercase">Monthly Rental (Rs)</div>
+            <div id="rentOutMonthly" class="font-mono text-3xl font-extrabold text-emerald-800">0.00</div>
+          </div>
+          <div id="rentOutPrincipalNote" class="text-xs font-bold bg-white px-3 py-1.5 rounded-xl border border-emerald-200 text-cf-forest"></div>
+        </div>
 
-      window.speechSynthesis.speak(utterance);
-    }
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs bg-slate-50 p-3 rounded-xl border border-slate-200">
+          <div><span class="text-slate-500 block">Base Rental</span><strong id="rentBdBase" class="font-mono">0.00</strong></div>
+          <div><span class="text-slate-500 block">Base Receivable</span><strong id="rentBdRec" class="font-mono">0.00</strong></div>
+          <div><span class="text-slate-500 block">Total Capitalized</span><strong id="rentBdCap" class="font-mono">0.00</strong></div>
+        </div>
 
-    if (replayBtn) {
-      replayBtn.addEventListener("click", () => {
-        if (danyState.lastReply) speakReply(danyState.lastReply);
-      });
-    }
+        <div class="overflow-x-auto max-h-96 border border-slate-200 rounded-xl">
+          <table class="w-full text-xs text-right border-collapse min-w-[680px]">
+            <thead class="bg-slate-900 text-white sticky top-0">
+              <tr>
+                <th class="p-2.5 text-center">#</th>
+                <th class="p-2.5">Rental</th>
+                <th class="p-2.5">Interest</th>
+                <th class="p-2.5">Principal</th>
+                <th class="p-2.5">Balance</th>
+                <th class="p-2.5">Cum. Int</th>
+                <th class="p-2.5">Cum. Prin</th>
+                <th class="p-2.5">Covered</th>
+                <th class="p-2.5">Type</th>
+              </tr>
+            </thead>
+            <tbody id="rentScheduleBody" class="font-mono divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
 
-    async function sendToDany({ message = "", audioBase64 = "", audioMimeType = "audio/mp4" }) {
-      setResponseState("thinking", message ? `Checking: "${message}"` : "Processing voice...");
-      if (replayBtn) replayBtn.disabled = true;
+    <!-- ================================================================ -->
+    <!-- MODULE 5: FD CALCULATOR (PLACEHOLDER)                            -->
+    <!-- ================================================================ -->
+    <section id="module-fd" class="module-panel max-w-md mx-auto">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 text-center space-y-3 shadow-sm">
+        <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 mx-auto flex items-center justify-center font-extrabold text-lg">FD</div>
+        <h2 class="font-display text-base font-extrabold text-slate-900">FD Calculator Ready</h2>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          ඔබ FD Calculator සඳහා පේස්ට් කළ කේතයද Rental Calculation කේතයම විය. FD අනුපාත (rates) හෝ නියම FD කේතය ලබා දුන් විගස එය මෙම Tab එකට එක් කරමි.
+        </p>
+      </div>
+    </section>
 
-      try {
-        const res = await fetch("/.netlify/functions/dany", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            message,
-            audioBase64,
-            audioMimeType,
-            lang: danyState.lang,
-            history: danyState.history.slice(-6),
-            knowledgeBase: DANY_KNOWLEDGE_BASE
-          })
-        });
+  </main>
 
-        const data = await res.json();
-        if (!res.ok || data.error) {
-          throw new Error(data.error || "Request failed.");
-        }
+  <footer class="max-w-5xl w-full mx-auto px-4 pb-6 pt-2 text-center text-[11px] text-slate-500">
+    MO Toolbox &copy; 2026 &bull; Support: <a href="tel:0762525491" class="font-bold text-cf-forest">076 2525491</a>
+  </footer>
 
-        const baseReply = String(data.reply || "No response generated.").trim();
-        const extra = data.debugKeys
-          ? `\n[Keys: ${data.debugKeys.join(", ")}] ${data.debugSample || ""}`
-          : "";
-        const reply = `${baseReply}${extra}`.trim();
-
-        danyState.lastReply = baseReply;
-
-        if (message) {
-          danyState.history.push({ role: "user", parts: [{ text: message }] });
-        }
-        danyState.history.push({ role: "model", parts: [{ text: baseReply }] });
-
-        setResponseState("ok", reply);
-        if (replayBtn) replayBtn.disabled = false;
-        speakReply(baseReply);
-      } catch (err) {
-        setResponseState("error", `Dany AI error: ${err.message || "Unable to connect."}`);
-      }
-    }
-
-    if (textForm) {
-      textForm.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const query = textInput ? textInput.value.trim() : "";
-        if (!query) return;
-        if (textInput) textInput.value = "";
-        await sendToDany({ message: query });
-      });
-    }
-
-    function pickSupportedMimeType() {
-      if (typeof MediaRecorder === "undefined" || typeof MediaRecorder.isTypeSupported !== "function") {
-        return "";
-      }
-      const candidates = ["audio/mp4", "audio/webm;codecs=opus", "audio/webm", "audio/ogg"];
-      return candidates.find((type) => MediaRecorder.isTypeSupported(type)) || "";
-    }
-
-    function blobToBase64(blob) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onloadend = () => {
-          const result = String(reader.result || "");
-          const base64 = result.includes(",") ? result.split(",")[1] : result;
-          resolve(base64);
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(blob);
-      });
-    }
-
-    function cleanupStream() {
-      if (danyState.activeStream) {
-        danyState.activeStream.getTracks().forEach((track) => track.stop());
-        danyState.activeStream = null;
-      }
-    }
-
-    function resetMicUi() {
-      if (micBtn) {
-        micBtn.classList.remove("bg-rose-600", "pulse-ring");
-        micBtn.classList.add("bg-emerald-700");
-      }
-      if (micStatusEl) micStatusEl.textContent = "Tap to speak";
-    }
-
-    async function startVoiceRecording() {
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        setResponseState("error", "Dany AI error: Microphone is not supported in this browser.");
-        return;
-      }
-
-      stopSpeaking();
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const mimeType = pickSupportedMimeType();
-      danyState.activeStream = stream;
-      danyState.activeMimeType = mimeType || "audio/mp4";
-      danyState.audioChunks = [];
-
-      const recorder = mimeType
-        ? new MediaRecorder(stream, { mimeType })
-        : new MediaRecorder(stream);
-
-      recorder.ondataavailable = (event) => {
-        if (event.data && event.data.size > 0) {
-          danyState.audioChunks.push(event.data);
-        }
-      };
-
-      recorder.onstop = async () => {
-        const discard = Boolean(danyState.discardNextRecording);
-        danyState.discardNextRecording = false;
-        cleanupStream();
-        resetMicUi();
-
-        const blob = new Blob(danyState.audioChunks, { type: danyState.activeMimeType });
-        danyState.audioChunks = [];
-        danyState.mediaRecorder = null;
-
-        if (discard || !blob.size) {
-          if (!discard) {
-            setResponseState("error", "Dany AI error: No voice audio captured.");
-          }
-          return;
-        }
-
-        if (micStatusEl) micStatusEl.textContent = "Sending voice...";
-        const audioBase64 = await blobToBase64(blob);
-        await sendToDany({
-          message: "",
-          audioBase64,
-          audioMimeType: danyState.activeMimeType
-        });
-        resetMicUi();
-      };
-
-      danyState.mediaRecorder = recorder;
-      danyState.discardNextRecording = false;
-      danyState.isRecording = true;
-      recorder.start();
-
-      if (micBtn) {
-        micBtn.classList.remove("bg-emerald-700");
-        micBtn.classList.add("bg-rose-600", "pulse-ring");
-      }
-      if (micStatusEl) micStatusEl.textContent = "Recording... Tap mic again to send";
-    }
-
-    function stopVoiceRecordingIfActive(discard = false) {
-      danyState.discardNextRecording = discard;
-      if (danyState.mediaRecorder && danyState.isRecording) {
-        danyState.isRecording = false;
-        try {
-          danyState.mediaRecorder.stop();
-        } catch (_) {
-          cleanupStream();
-          resetMicUi();
-        }
-      } else {
-        cleanupStream();
-        resetMicUi();
-      }
-    }
-
-    if (micBtn) {
-      micBtn.addEventListener("click", async () => {
-        try {
-          if (!danyState.isRecording) {
-            await startVoiceRecording();
-          } else {
-            stopVoiceRecordingIfActive(false);
-          }
-        } catch (err) {
-          stopVoiceRecordingIfActive(true);
-          setResponseState("error", `Dany AI error: ${err.message || "Microphone permission denied."}`);
-        }
-      });
-    }
-  </script>
+  <textarea id="clipboardHelper" class="sr-only" aria-hidden="true"></textarea>
+  <script src="app.js"></script>
 </body>
 </html>
