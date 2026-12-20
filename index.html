@@ -83,7 +83,7 @@
     </section>
   </main>
 
-  <!-- Floating Trigger (shifted up to avoid bottom badge overlap) -->
+  <!-- Floating Trigger -->
   <button
     id="openDanyFloatBtn"
     type="button"
@@ -328,17 +328,22 @@
           throw new Error(data.error || "Request failed.");
         }
 
-        const reply = (data.reply || "No response generated.").trim();
-        danyState.lastReply = reply;
+        const baseReply = String(data.reply || "No response generated.").trim();
+        const extra = data.debugKeys
+          ? `\n[Keys: ${data.debugKeys.join(", ")}] ${data.debugSample || ""}`
+          : "";
+        const reply = `${baseReply}${extra}`.trim();
+
+        danyState.lastReply = baseReply;
 
         if (message) {
           danyState.history.push({ role: "user", parts: [{ text: message }] });
         }
-        danyState.history.push({ role: "model", parts: [{ text: reply }] });
+        danyState.history.push({ role: "model", parts: [{ text: baseReply }] });
 
         setResponseState("ok", reply);
         if (replayBtn) replayBtn.disabled = false;
-        speakReply(reply);
+        speakReply(baseReply);
       } catch (err) {
         setResponseState("error", `Dany AI error: ${err.message || "Unable to connect."}`);
       }
